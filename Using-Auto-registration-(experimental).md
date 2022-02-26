@@ -1,6 +1,8 @@
 # Introduction
 With the latest version of Maui.Plugins.PageResolver, you can automatically register all of your dependencies (Pages, ViewModels, Services and associated interfaces).
 
+Autoreg is [conventions](#Conventions) based, so make sure you follow the conventions for it to work as expected.
+
 This feature uses a source generator to scan your project and automatically register these dependencies for you. Because it is a source generator, the code is included at compile-time, which has no runtime impact (compared to, say, something using reflection).
 
 Follow the instructions below to simplify dependency registration, use PageResolver, and remove a whole load of common boilerplate code from your .NET MAUI projects.
