@@ -1,11 +1,11 @@
-# 1.1: Install Nuget package
+# 1.1 Install Nuget package
 Install the Nuget package
 
 ```cs
 dotnet add package Goldie.MauiPlugins.PageResolver
 ```
 
-# 1.2: Register dependencies
+# 1.2 Register dependencies
 Your services, view models, and pages all need to be registered in the service collection. Update the Configure method in your Startup.cs as follows
 
 ```cs
@@ -70,7 +70,7 @@ return builder.Build();
 
 (Thanks to @IeuanWalker). Just like the first approach, you need to make sure to register your dependencies before registering the PageResolver.
 
-# 1.3: Inject your dependencies
+# 1.3 Inject your dependencies
 
 Use constructor injection to add your dependencies to your pages and view models. E.g.:
 
@@ -100,7 +100,7 @@ public class MyViewModel
 }
 ```
 
-# 1.4: Use in your code
+# 1.4 Use in your code
 
 In your code, navigate to your page by calling:
 
