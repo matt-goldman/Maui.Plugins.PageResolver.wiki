@@ -1,13 +1,15 @@
-# Introduction
+# 2.1 Introduction
 With the latest version of Maui.Plugins.PageResolver, you can automatically register all of your dependencies (Pages, ViewModels, Services and associated interfaces).
 
-Autoreg is [conventions](#Conventions) based, so make sure you follow the conventions for it to work as expected.
+Autoreg is [conventions](# 2.3 Conventions) based, so make sure you follow the conventions for it to work as expected.
 
 This feature uses a source generator to scan your project and automatically register these dependencies for you. Because it is a source generator, the code is included at compile-time, which has no runtime impact (compared to, say, something using reflection).
 
 Follow the instructions below to simplify dependency registration, use PageResolver, and remove a whole load of common boilerplate code from your .NET MAUI projects.
 
-# Requirements
+Once you have completed these steps, use the PageResolver as per the instructions in [step 1.4](https://github.com/matt-goldman/Maui.Plugins.PageResolver/wiki/1-Using-the-PageResolver#14-use-in-your-code) of the using PageResolver instructions.
+
+# 2.2 Requirements
 Autoreg only works for single-project .NET MAUI apps. If you have created additional class libraries for your Pages, ViewModels or Services, use the PageResolver package and register these dependencies in code.
 
 # Setup
@@ -53,12 +55,12 @@ namespace MyApp
 
 That's it! If you've followed these steps, and the conventions below, all of your Pages, ViewModels and Services (and their associated interfaces) will be automatically registered on build, and you can use `await Navigation.PushAsync<MyPage>();` without any further effort.
 
-# Conventions
+# 2.3 Conventions
 Maui.Plugins.PageResolver.Autoreg will automatically register Pages, ViewModels and Services for you based on the following conventions.
 
 You can still use PageResolver (and Autoreg) without following the conventions, but anything you want to register in the DI container that does not follow these conventions, you will need to register yourself.
 
-## Pages
+## 2.3.1 Pages
 Any class with a class name that ends with **_Page_** will be automatically registered with the DI container.
 
 All pages are registered with TRANSIENT scope.
@@ -71,7 +73,7 @@ Examples:
 |✔ | ProductPage.cs | ProductPage|<-- This will be registered|
 |❌| ProductView.xaml, ProductView.xaml.cs |ProductView| <-- This will NOT be automatically registered|
 
-## ViewModels
+## 2.3.2 ViewModels
 Any class with a class name that ends with **_ViewModel_** will be automatically registered with the DI container.
 
 All ViewModels are registered with TRANSIENT scope.
@@ -84,7 +86,7 @@ Examples:
 |✔ | ProductViewModel.cs | ProductViewModel|<-- This will be registered|
 |❌| ProductModel.cs| ProductModel | <-- This will NOT be automatically registered|
 
-## Services
+## 2.3.4 Services
 Any class with a class name that ends with **_Service_** will be automatically registered with the DI container.
 
 All Services are registered with Singleton scope.
@@ -108,7 +110,7 @@ public MyViewModel(NetworkService networkService)
    ...
 ```
 
-## Example #3:
+### Example #3:
 Let's say you have an interface called `IPaymentService`, and you have two classes that implement it: `StripeService` and `MockPaymentService`. Both of these will be registered automatically, but neither will be registered as an implementation of the interface:
 ```csharp
 services.AddSingleton<StripeService>();
