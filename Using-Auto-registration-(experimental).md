@@ -91,8 +91,6 @@ All interfaces with a name that matches the pattern **_I[...]Service_**.
 
 Services are registered as implementation of interfaces when they match this patter.
 
-Examples:
-
 ### Example #1:
 Let's say you define an interface called `IMappingService`, and create a class that implements it called `MappingService`. These will be automatically registered for you:
 ```csharp
@@ -113,7 +111,7 @@ public MyViewModel(NetworkService networkService)
 ## Example #3:
 Let's say you have an interface called `IPaymentService`, and you have two classes that implement it: `StripeService` and `MockPaymentService`. Both of these will be registered automatically, but neither will be registered as an implementation of the interface:
 ```csharp
-services.AddSingleton<IStripeService>();
-services.AddSingleton<IMockPaymentService>();
+services.AddSingleton<StripeService>();
+services.AddSingleton<MockPaymentService>();
 ```
 You will need to register these implementations yourself in code.
