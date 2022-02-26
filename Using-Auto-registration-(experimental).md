@@ -89,9 +89,7 @@ Any class with a class name that ends with **_Service_** will be automatically r
 
 All Services are registered with Singleton scope.
 
-All interfaces with a name that matches the pattern **_I[...]Service_**.
-
-Services are registered as implementation of interfaces when they match this patter.
+For interfaces with a name that matches the pattern **_I[...]Service_**, services are registered as an implementation of they interface they match.
 
 ### Example #1:
 Let's say you define an interface called `IMappingService`, and create a class that implements it called `MappingService`. These will be automatically registered for you:
