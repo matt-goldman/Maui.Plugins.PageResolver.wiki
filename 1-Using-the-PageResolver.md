@@ -123,3 +123,26 @@ global using Maui.Plugins.PageResolver;
 ```
 
 If you don't have a file for registering all your global usings, you can add this anywhere in your project. But a single global usings file is a good idea.
+
+# 1.5 Use Parameters
+
+You can pass parameters required by your Page's constructor. For example, consider the following constructor:
+
+```csharp
+public MyPage(MyViewModel viewModel, string userName, int productId)
+{
+    ...
+}
+```
+
+You can use PageResolver to pass these parameters when pushing a `MyPage` onto the navigation stack:
+
+```csharp
+await Navigation.PushAsync<MyPage>("bob", 4);
+```
+
+Note that the `MyViewModel` doesn't need to be passed as a parameter. Anything registered with the service provider will be resolved automatically.
+
+⚠ **WARNING**: Note that parameters are not type checked, so passing an incorrect set of parameters can lead to runtime errors.
+
+Also note that when using PageResolver with parameters, reflection is used to match the parameters to a constructor with a matching signature. So Pages with parameters will take a few nanoseconds more than without.
