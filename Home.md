@@ -11,7 +11,7 @@ Use the links on the right to explore the capabilities of the package.
 # FAQ
 
 ## You say 'lightweight' a lot. How lightweight is it exactly?
-Very. In fact, there are way more lines of text in this wiki than there are lines of code on the package. Unlike MVVM frameworks used in Xamarin.Forms, this package doesn't need to provide its own IoC container or DI implementation. .NET MAUI uses the generic hostbuilder pattern and includes DI out of the box, which PageResolver uses. Apart from Autoreg, PageResolver is just a collection of useful extension methods.
+Very. In fact, there are way more lines of text in this wiki than there are lines of code in the package. Unlike MVVM frameworks used in Xamarin.Forms, this package doesn't need to provide its own IoC container or DI implementation. .NET MAUI uses the generic hostbuilder pattern and includes DI out of the box, which PageResolver uses. Apart from Autoreg, PageResolver is just a collection of useful extension methods.
 
 ## Does it work with Shell?
 Well sure, but Shell resolves dependencies for you automatically, so you don't need it. PageResolver doesn't offer much benefit for Shell on its own, but the Autoreg feature could be useful for you.
