@@ -44,6 +44,9 @@ namespace MyApp
             // builder.Services.AddTransient<MyPage>();
             // builder.Services.UsePageResolver();
 
+            // USE THIS INSTEAD
+            UseAutoreg(builder.Services);
+
             return builder.Build();
         }
         
