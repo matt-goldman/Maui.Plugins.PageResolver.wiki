@@ -1,3 +1,5 @@
+[![Watch the video](https://img.youtube.com/vi/qx8A4zIe9dU/default.jpg)](https://youtu.be/qx8A4zIe9dU)
+
 # Welcome
 
 Maui.Plugins.PageResolver is a super-lightweight package for [.NET MAUI](https://github.com/dotnet/maui) projects. It leverages the built-in DI container to resolve pages for you with all their dependencies, including ViewModels and services.
