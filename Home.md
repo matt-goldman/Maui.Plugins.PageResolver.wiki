@@ -1,7 +1,5 @@
-[![Watch the video](https://img.youtube.com/vi/qx8A4zIe9dU/default.jpg)](https://youtu.be/qx8A4zIe9dU)
-
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=qx8A4zIe9dU" target="_blank">
- <img src="http://img.youtube.com/vi/qx8A4zIe9dU/mqdefault.jpg" alt="Watch the video" width="240" height="180" border="10" />
+ <img src="http://img.youtube.com/vi/qx8A4zIe9dU/mqdefault.jpg" alt="Watch the video" width="960" height="540" border="10" />
 </a>
 
 # Welcome
