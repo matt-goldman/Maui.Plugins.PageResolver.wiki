@@ -1,5 +1,9 @@
 [![Watch the video](https://img.youtube.com/vi/qx8A4zIe9dU/default.jpg)](https://youtu.be/qx8A4zIe9dU)
 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=qx8A4zIe9dU" target="_blank">
+ <img src="http://img.youtube.com/vi/qx8A4zIe9dU/mqdefault.jpg" alt="Watch the video" width="240" height="180" border="10" />
+</a>
+
 # Welcome
 
 Maui.Plugins.PageResolver is a super-lightweight package for [.NET MAUI](https://github.com/dotnet/maui) projects. It leverages the built-in DI container to resolve pages for you with all their dependencies, including ViewModels and services.
