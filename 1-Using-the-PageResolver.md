@@ -138,6 +138,17 @@ You don't have to use the navigation extensions to use PageResolver. You can als
     </ContentPage.BindingContext>
 </ContentPage>
 ```
+    
+Or, even simpler, this works too:    
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyApp.Pages.MarkupPage"
+             xmlns:resolver="clr-namespace:Maui.Plugins.PageResolver;assembly=Maui.Plugins.PageResolver"
+             xmlns:vm="clr-namespace:MyApp.ViewModels"
+             BindingContext="{resolver:ResolveViewModel x:TypeArguments=vm:MyViewModel}">
+```
 
 # 1.5 Use Parameters
 
