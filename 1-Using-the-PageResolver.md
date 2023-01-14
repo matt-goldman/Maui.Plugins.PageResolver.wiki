@@ -122,7 +122,22 @@ It might be helpful to add a global using for the PageResolver so that you don't
 global using Maui.Plugins.PageResolver;
 ```
 
-If you don't have a file for registering all your global usings, you can add this anywhere in your project. But a single global usings file is a good idea.
+If you don't have a file for registering all your global usings, you can add this anywhere in your project. But a single global usings file is a good idea.    
+    
+You don't have to use the navigation extensions to use PageResolver. You can also use a XAML markup extension and set the binding context to your ViewModel. PageResolver will return a fully resolved instance of the ViewModel, with all it's injected dependencies.
+
+```xaml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyApp.Pages.MyPage"
+             xmlns:resolver="clr-namespace:Maui.Plugins.PageResolver;assembly=Maui.Plugins.PageResolver"
+             xmlns:vm="clr-namespace:MyApp.ViewModels">
+    <ContentPage.BindingContext>
+        <resolver:ResolveViewModel x:TypeArguments="vm:MyViewModel" />
+    </ContentPage.BindingContext>
+</ContentPage>
+```
 
 # 1.5 Use Parameters
 
