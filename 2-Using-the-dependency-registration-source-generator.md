@@ -118,7 +118,7 @@ You will need to register these implementations yourself in code.
 
 # 2.4 Overriding lifetime conventions
 
-By default, Pages and ViewModels will be registered as Transient, and Services will be resolved as Singelton. You can override these by decorating any class with either the `[Singleton]` or `[Transient]` attributes (these are in the `Maui.Plugins.PageResolver.Attributes` namespace).
+By default, Pages and ViewModels will be registered as Transient, and Services will be registered as Singelton. You can override these by decorating any class with either the `[Singleton]` or `[Transient]` attributes (these are in the `Maui.Plugins.PageResolver.Attributes` namespace).
 
 Any Page, ViewModel, or Service decorated with one of these attributes will be explicitly registered according to the attribute, as in the following example.
 
