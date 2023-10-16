@@ -61,7 +61,7 @@ You can still use it without following the conventions, but anything you want to
 ## 2.3.1 Pages
 Any class with a class name that ends with **_Page_** will be automatically registered with the DI container.
 
-All pages are registered with TRANSIENT scope by default (see [overriding conventions](#24-overridingconventions) below).
+All pages are registered with TRANSIENT scope by default (see [overriding conventions](#24-overriding-lifetime-conventions) below).
 
 Examples:
 
@@ -74,7 +74,7 @@ Examples:
 ## 2.3.2 ViewModels
 Any class with a class name that ends with **_ViewModel_** will be automatically registered with the DI container.
 
-All ViewModels are registered with TRANSIENT scope by default (see [overriding conventions](#24-overridingconventions) below).
+All ViewModels are registered with TRANSIENT scope by default (see [overriding conventions](#24-overriding-lifetime-conventions) below).
 
 Examples:
 
@@ -87,7 +87,7 @@ Examples:
 ## 2.3.4 Services
 Any class with a class name that ends with **_Service_** will be automatically registered with the DI container.
 
-All Services are registered with Singleton scope by default (see [overriding conventions](#24-overridingconventions) below).
+All Services are registered with Singleton scope by default (see [overriding conventions](#24-overriding-lifetime-conventions) below).
 
 For interfaces with a name that matches the pattern **_I[...]Service_**, services are registered as an implementation of they interface they match.
 
