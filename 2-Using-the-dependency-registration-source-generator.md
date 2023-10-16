@@ -51,15 +51,17 @@ namespace MyApp
 
 That's it! If you've followed these steps, and the conventions below, all of your Pages, ViewModels and Services (and their associated interfaces) will be automatically registered on build, and you can use `await Navigation.PushAsync<MyPage>();` without any further effort.
 
-# 2.3 Conventions
-Maui.Plugins.PageResolver.Autoreg will automatically register Pages, ViewModels and Services for you based on the following conventions.
+Note that the `UseAutodependencies` extension method is created by the source generator itself, so if you get an error when trying to use it try to rebuild your solution first.
 
-You can still use PageResolver (and Autoreg) without following the conventions, but anything you want to register in the DI container that does not follow these conventions, you will need to register yourself.
+# 2.3 Conventions
+PageResolver will automatically register Pages, ViewModels and Services for you based on the following conventions.
+
+You can still use it without following the conventions, but anything you want to register in the DI container that does not follow these conventions, you will need to register yourself.
 
 ## 2.3.1 Pages
 Any class with a class name that ends with **_Page_** will be automatically registered with the DI container.
 
-All pages are registered with TRANSIENT scope.
+All pages are registered with TRANSIENT scope by default (see [overriding conventions](#24-overriding-conventions) below).
 
 Examples:
 
@@ -72,7 +74,7 @@ Examples:
 ## 2.3.2 ViewModels
 Any class with a class name that ends with **_ViewModel_** will be automatically registered with the DI container.
 
-All ViewModels are registered with TRANSIENT scope.
+All ViewModels are registered with TRANSIENT scope by default (see [overriding conventions](#24-overriding-conventions) below).
 
 Examples:
 
@@ -85,7 +87,7 @@ Examples:
 ## 2.3.4 Services
 Any class with a class name that ends with **_Service_** will be automatically registered with the DI container.
 
-All Services are registered with Singleton scope.
+All Services are registered with Singleton scope by default (see [overriding conventions](#24-overriding-conventions) below).
 
 For interfaces with a name that matches the pattern **_I[...]Service_**, services are registered as an implementation of they interface they match.
 
@@ -113,3 +115,30 @@ services.AddSingleton<StripeService>();
 services.AddSingleton<MockPaymentService>();
 ```
 You will need to register these implementations yourself in code.
+
+## 2.4 Overriding lifetime conventions
+
+By default, Pages and ViewModels will be registered as Transient, and Services will be resolved as Singelton. You can override these by decorating any class with either the `[Singleton]` or `[Transient]` attributes (these are in the `Maui.Plugins.PageResolver.Attributes` namespace).
+
+Any Page, ViewModel, or Service decorated with one of these attributes will be explicitly registered according to the attribute, as in the following example.
+
+```csharp
+[Singleton]
+public class ProfilePage : ContentPage
+{
+}
+```
+```csharp
+[Transient]
+public class AuthenticationService : IAuthService
+```
+
+This will generate:
+
+```csharp
+// pages
+builder.Services.AddSingleton<ProfilePage>();
+
+//services
+builder.Services.AddTransient<AuthenticationService, IAuthService>();
+```
