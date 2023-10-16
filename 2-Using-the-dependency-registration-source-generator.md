@@ -1,32 +1,30 @@
 # 2.1 Introduction
-With the latest version of Maui.Plugins.PageResolver, you can automatically register all of your dependencies (Pages, ViewModels, Services and associated interfaces).
+With the latest version of Maui.Plugins.PageResolver, you can automatically register all of your dependencies (Pages, ViewModels, Services and associated interfaces) with a source generator.
 
-Autoreg is [conventions](#23-conventions) based, so make sure you follow the conventions for it to work as expected.
+The source generator is [conventions](#23-conventions) based, so make sure you follow the conventions for it to work as expected.
 
-This feature uses a source generator to scan your project and automatically register these dependencies for you. Because it is a source generator, the code is included at compile-time, which has no runtime impact (compared to, say, something using reflection).
+The source generator will scan your project and automatically register dependencies for you, and because it is a source generator, the code is included at compile-time, which has no runtime impact (compared to, say, something using reflection).
 
 Follow the instructions below to simplify dependency registration, use PageResolver, and remove a whole load of common boilerplate code from your .NET MAUI projects.
 
 Once you have completed these steps, use the PageResolver as per the instructions in [step 1.4](https://github.com/matt-goldman/Maui.Plugins.PageResolver/wiki/1-Using-the-PageResolver#14-use-in-your-code) of the using PageResolver instructions.
 
 # 2.2 Requirements
-Autoreg only works for single-project .NET MAUI apps. If you have created additional class libraries for your Pages, ViewModels or Services, use the PageResolver package and register these dependencies in code.
+The source generator currently only works for single-project .NET MAUI apps. If you have created additional class libraries for your Pages, ViewModels or Services, you will need to manually register these dependencies in code.
 
 # Setup
-Install the required packages:
+The source generator is included in the main PageResolver package, so ensure you have this installed:
 
 ```bash
 dotnet add package Goldie.MauiPlugins.PageResolver
-dotnet add package Goldie.MauiPlugins.PageResolver.Auoreg
 ```
 
-Change your MauiProgram class declaration to partial, and add a partial method declaration for Autoreg:
+Instead of calling the `UsePageResolver` extension method, call `UseAutodependencies`:
 
 ```csharp
 namespace MyApp
 {
-    // ADD partial TO THE CLASS DEFINITION
-    public static partial class MauiProgram
+    public static class MauiProgram
     {
         public static MauiApp CreateMauiApp()
         {
@@ -36,7 +34,8 @@ namespace MyApp
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-            });
+            })
+            .UseAutodependencies();
 
             // YOU DON'T NEED THESE ANYMORE
             // builder.Services.AddSingleton<IMyService, MyService>();
@@ -44,14 +43,8 @@ namespace MyApp
             // builder.Services.AddTransient<MyPage>();
             // builder.Services.UsePageResolver();
 
-            // USE THIS INSTEAD
-            UseAutoreg(builder.Services);
-
             return builder.Build();
         }
-        
-        // ADD THIS PARTIAL METHOD DECLARATION
-        static partial void UseAutoreg(IServiceCollection services);
     }
 }
 ```
