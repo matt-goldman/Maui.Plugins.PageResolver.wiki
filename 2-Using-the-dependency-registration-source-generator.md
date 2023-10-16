@@ -116,7 +116,7 @@ services.AddSingleton<MockPaymentService>();
 ```
 You will need to register these implementations yourself in code.
 
-## 2.4 Overriding lifetime conventions
+# 2.4 Overriding lifetime conventions
 
 By default, Pages and ViewModels will be registered as Transient, and Services will be resolved as Singelton. You can override these by decorating any class with either the `[Singleton]` or `[Transient]` attributes (these are in the `Maui.Plugins.PageResolver.Attributes` namespace).
 
