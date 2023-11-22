@@ -262,7 +262,7 @@ var pageMappings = new Dictionary<Type, Type>()
 	{ typeof(ProfilePage), typeof(ProfilePageModel) },
 };
 
-builder.Services.AddPageResolver(pageMappings);
+builder.Services.UsePageResolver(pageMappings);
 ```
 
 Note that this **only** works on the `IServiceCollection` extension, **not** the `MauiAppBuilder` extension.
