@@ -1,5 +1,5 @@
 # 2.1 Introduction
-With the latest version of Maui.Plugins.PageResolver, you can automatically register all of your dependencies (Pages, ViewModels, Services and associated interfaces) with a source generator.
+With Maui.Plugins.PageResolver, you can automatically register all of your dependencies (Pages, ViewModels, Services and associated interfaces) with a source generator.
 
 The source generator is [conventions](#23-conventions) based, so make sure you follow the conventions for it to work as expected.
 
