@@ -69,7 +69,7 @@ return builder.Build();
 
 # 1.3 Inject your dependencies
 
-Use constructor injection to add your dependencies to your pages and view models. E.g.:
+Use constructor injection to add your dependencies to your pages and ViewModels. E.g.:
 
 ```cs
 public class MyPage
@@ -83,7 +83,7 @@ public class MyPage
     }
 }
 ```
-And in your view models:
+And in your ViewModels:
 
 ```cs
 public class MyViewModel
@@ -113,7 +113,7 @@ Modal pages are also supported:
 await Navigation.PushModalAsync<MyPage>();
 ```
 
-It might be helpful to add a global using for the PageResolver so that you don't have to reference it in every file. If you have an `_Imports.cs` file in your project (or other file somewhere that you register all your global usings), add the reference in there:
+It might be helpful to add a global using for the PageResolver so that you don't have to reference it in every file. If you have an `GlobalUsings.cs` file in your project (or other file somewhere that you register all your global usings), add the reference in there:
 
 ```csharp
 global using Maui.Plugins.PageResolver;
