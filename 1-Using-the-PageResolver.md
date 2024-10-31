@@ -97,7 +97,7 @@ public class MyViewModel
 }
 ```
 
-# 1.4 Use in your code
+# 1.4 Use in your C# code
 
 In your code, navigate to your page by calling:
 
@@ -120,7 +120,8 @@ global using Maui.Plugins.PageResolver;
 ```
 
 If you don't have a file for registering all your global usings, you can add this anywhere in your project. But a single global usings file is a good idea.    
-    
+
+# 1.5 Use in your XAML code
 You don't have to use the navigation extensions to use PageResolver. You can also use a XAML markup extension and set the binding context to your ViewModel. PageResolver will return a fully resolved instance of the ViewModel, with all it's injected dependencies.
 
 ```xaml
