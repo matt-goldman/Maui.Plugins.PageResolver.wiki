@@ -6,12 +6,9 @@ dotnet add package Goldie.MauiPlugins.PageResolver
 ```
 
 # 1.2 Register dependencies
-Your services, ViewModels, and pages all need to be registered in the service collection. Update the Configure method in your Startup.cs as follows
+Your services, ViewModels, and pages all need to be registered in the service collection. Update the Configure method in your `MauiProgram.cs` as follows
 
 ```cs
-using Microsoft.Maui;
-using Microsoft.Maui.Hosting;
-using Microsoft.Maui.Controls.Compatibility;
 // Add reference to PageResolver
 using Maui.Plugins.PageResolver;
 // Add any required references to your services, view models, etc.
