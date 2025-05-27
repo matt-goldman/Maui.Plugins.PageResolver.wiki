@@ -168,7 +168,7 @@ await Navigation.PushAsync<MyPage>("bob", 4);
 Note that the `MyViewModel` doesn't need to be passed as a parameter. Anything registered with the service provider will be resolved automatically.
 
 
-# 1.7 Use ViewModel Parameters (.NET 8 version only)
+# 1.7 Use ViewModel Parameters
 
 You can also pass parameters required by your ViewModel's constructor. If you want to use ViewModel parameters, you need a little extra setup (see below).
 
